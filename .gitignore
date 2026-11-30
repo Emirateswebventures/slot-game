@@ -1,0 +1,15 @@
+node_modules/
+.env
+.DS_Store
+public-backup-*/
+
+# Private backups and local data
+backups/
+public-backup/
+*.bak
+*.log
+.env.*
+!.env.example
+data/*.json
+*.sql.gz
+*.dump

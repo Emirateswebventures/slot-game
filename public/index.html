@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slots Room | Gamezone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header><a href="#home">SLOTS<span>ROOM</span></a><button id="brand" type="button">Login</button></header>
+    <main id="home">
+        <section class="hero"><img id="logo" src="images/brand-original.jpg" alt="Slots Room">
+            <div><small>    WELCOME TO SLOTS ROOM</small>
+                <h1>Slots Room</h1>
+                <p>Your Trusted Agent</p><a class="button" href="#games">Check our Games</a>
+            </div>
+        </section>
+        <section id="games">
+            <h2>Game directory</h2>
+            <div class="tabs"><button id="player" aria-pressed="true">Player Links</button><button id="agent"
+                    aria-pressed="false">Agent Links</button></div>
+            <p id="status" role="status">Player directory preview — links disabled.</p>
+            <div id="grid"></div>
+        </section>
+
+<section class="payment-section">
+    <h2>Payment Methods</h2>
+
+   <div class="payment-methods">
+    <span class="chime">
+      <img src="images/icons/chime.png" alt="Chime">
+        Chime
+    </span>
+
+    <span class="cashapp">
+        <img src="images/icons/cashapp.svg" alt="Cash App">
+        Cash App
+    </span>
+
+    <span class="crypto">
+        <img src="images/icons/bitcoin.svg" alt="Crypto">
+        Crypto
+    </span>
+</div>
+
+    <small>Payment services coming soon</small>
+</section>
+
+<section class="contact-section">
+    <h2>Connect With Us</h2>
+    <p>Need assistance? Contact our support team.</p>
+
+    <div class="social-links">
+    <button class="facebook" disabled>
+        <img src="images/icons/facebook.svg" alt="">
+        Facebook
+    </button>
+
+    <button class="telegram" disabled>
+        <img src="images/icons/telegram.svg" alt="">
+        Telegram
+    </button>
+
+    <button class="whatsapp" disabled>
+        <img src="images/icons/whatsapp.svg" alt="">
+        WhatsApp
+    </button>
+</div>
+</section>
+
+    </main>
+    <footer class="site-footer">
+    <div class="footer-brand">SLOTS<span>ROOM</span></div>
+
+    <p class="footer-tagline">
+        Games, accounts and customer support.
+    </p>
+
+    <div class="footer-divider"></div>
+
+    <p class="footer-responsible">
+        Play responsibly. Eligibility restrictions apply.
+    </p>
+
+    <p class="footer-copyright">
+        &copy; 2026 Slots Room. All rights reserved.
+    </p>
+</footer><button id="chat"
+        class="floating">Live Chat</button>
+    <section id="panel" hidden>
+        <div class="bar"><strong>Slots Room Support</strong><button id="close" aria-label="Close chat">×</button></div>
+        <div id="messages" aria-live="polite">
+            <p>Local simulation only. Do not enter personal information.</p>
+        </div>
+        <form><input aria-label="Message" placeholder="Type your message..." required maxlength="300"><button>Send</button>
+        </form>
+    </section>
+
+<dialog id="loginModal">
+    <div class="login-box">
+        <button id="closeLogin" type="button">×</button>
+
+        <img src="images/brand-original.jpg"
+             alt="Slots Room">
+
+        <h2>Welcome Back</h2>
+        <p>Sign in to your account</p>
+
+        <form id="loginForm">
+            <label for="username">Email or Username</label>
+            <input id="username" type="text"
+                   placeholder="Enter email or username" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password"
+                   placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+            <p id="loginStatus" role="status"></p>
+        </form>
+<div id="registerToggle">
+  <p>Don't have an account?</p>
+  <button type="button" id="showRegister">
+    Create Account
+  </button>
+</div>
+
+<form id="registerForm" hidden>
+  <label for="registerName">Full Name</label>
+  <input id="registerName" type="text"
+    placeholder="Enter your name"
+    maxlength="80" required>
+
+  <label for="registerUsername">Email Address</label>
+  <input id="registerUsername" type="email"
+        placeholder="Enter your email address"
+        maxlength="254"
+        autocomplete="email" required>
+
+  <label for="registerPassword">Password</label>
+  <input id="registerPassword" type="password"
+    placeholder="Minimum 8 characters"
+    minlength="8"
+    autocomplete="new-password" required>
+
+  <label for="confirmPassword">Confirm Password</label>
+  <input id="confirmPassword" type="password"
+    placeholder="Confirm your password"
+    autocomplete="new-password" required>
+
+  <label class="marketing-consent">
+    <input type="checkbox" id="marketingConsent">
+    <span>I agree to receive promotional emails from Slots Room (optional).</span>
+</label>
+
+<button type="submit">Create Account</button>
+
+  <p id="registerStatus" role="status"></p>
+
+  <button type="button" id="showLogin">
+    Already registered? Sign In
+  </button>
+</form>
+
+    </div>
+</dialog>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

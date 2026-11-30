@@ -1,0 +1,1252 @@
+
+:root {
+    --gold: #d4af37;
+    --gold-light: #f0d477;
+    --background: #090909;
+    --surface: #151515;
+    --border: #303030;
+    --text: #f5f5f5;
+    --muted: #999999;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.admin-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+h1, h2 {
+    color: var(--gold);
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    background: var(--gold);
+    color: #080808;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 11px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--gold-light);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: 500;
+}
+
+input:not([type="checkbox"]),
+textarea {
+    width: 100%;
+    padding: 12px;
+    color: var(--text);
+    background: #0c0c0c;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--gold);
+}
+
+input[type="checkbox"] {
+    accent-color: var(--gold);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Login */
+
+.login-card {
+    max-width: 400px;
+    margin: 70px auto;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.logo {
+    display: block;
+    width: 150px;
+    max-height: 150px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+}
+
+.login-card h1,
+.login-card .subtitle {
+    text-align: center;
+}
+
+.subtitle {
+    color: var(--muted);
+}
+
+.login-card button {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.login-card > a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+}
+
+#loginStatus {
+    color: #ff7777;
+    margin-top: 12px;
+}
+
+/* Dashboard header */
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dashboard-header h1 {
+    margin-bottom: 4px;
+    font-size: 26px;
+}
+
+.dashboard-header p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+#logoutButton {
+    background: transparent;
+    color: var(--gold);
+}
+
+/* Statistics */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dashboard-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 20px;
+}
+
+.dashboard-card h3 {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.dashboard-card h2 {
+    font-size: 27px;
+    margin-bottom: 0;
+}
+
+/* Navigation */
+
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.admin-nav button {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.admin-nav button.active {
+    background: var(--gold);
+    color: #090909;
+    border-color: var(--gold);
+}
+
+.admin-nav a {
+    margin-left: auto;
+    padding: 10px;
+}
+
+/* Settings */
+
+.settings-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.settings-section > p {
+    color: var(--muted);
+}
+
+#gameList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.game-card {
+    background: #101010;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.game-header img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 7px;
+}
+
+.game-header h3 {
+    margin: 0;
+    color: var(--gold);
+    font-size: 16px;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+#socialSection input,
+#supportSection textarea {
+    max-width: 700px;
+}
+
+/* Save controls */
+
+.save-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px;
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#reloadSettings {
+    background: transparent;
+    color: var(--gold);
+}
+
+#settingsStatus {
+    margin: 0;
+    color: var(--gold);
+}
+
+.success {
+    color: #65d88b !important;
+}
+
+.error {
+    color: #ff7777 !important;
+}
+
+/* Mobile layout */
+
+@media (max-width: 800px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #gameList {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-container {
+        padding: 15px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 20px;
+    }
+
+    .dashboard-card {
+        padding: 15px;
+    }
+
+    .dashboard-card h2 {
+        font-size: 22px;
+    }
+
+    .settings-section {
+        padding: 15px;
+    }
+
+    .admin-nav button {
+        flex: 1 1 100%;
+    }
+
+    .login-card {
+        margin: 30px auto;
+        padding: 24px;
+    }
+}
+
+/* Advanced Game Management */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    margin: 0;
+}
+
+#addGame {
+    background: var(--gold);
+    color: #090909;
+    font-weight: 600;
+}
+
+/* Add New Game Panel */
+
+.new-game-panel {
+    background: #101010;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.new-game-panel h3 {
+    color: var(--gold);
+    font-size: 19px;
+}
+
+.new-game-panel input:not([type="checkbox"]) {
+    max-width: 700px;
+}
+
+/* Logo Upload */
+
+input[type="file"] {
+    padding: 12px;
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--gold);
+    color: #090909;
+    border: none;
+    border-radius: 5px;
+    padding: 9px 14px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.logo-preview {
+    display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    background: #090909;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+/* Game Action Buttons */
+
+.game-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.game-actions button {
+    font-size: 12px;
+    padding: 9px 13px;
+}
+
+#cancelAddGame,
+.secondary-button {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.delete-button {
+    background: transparent;
+    color: #ff7777;
+    border: 1px solid #883333;
+}
+
+.delete-button:hover {
+    background: #401818;
+    color: #ffffff;
+}
+
+.reorder-button {
+    background: #222222;
+    color: var(--gold);
+    border: 1px solid var(--border);
+}
+
+.reorder-button:hover {
+    background: #333333;
+}
+
+/* Status Messages */
+
+#newGameStatus {
+    margin-top: 15px;
+    margin-bottom: 0;
+    color: var(--gold);
+}
+
+.game-card input[type="file"] {
+    font-size: 12px;
+}
+
+/* Mobile Compatibility */
+
+@media (max-width: 480px) {
+
+    .section-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #addGame {
+        width: 100%;
+    }
+
+    .new-game-panel {
+        padding: 15px;
+    }
+
+    .game-actions button {
+        flex: 1;
+    }
+}
+/* Live Support Inbox */
+
+#supportInbox {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    margin-top: 20px;
+    min-height: 350px;
+}
+
+#conversationList {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.conversation-item {
+    display: block;
+    width: 100%;
+    background: #1b1b1b;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.conversation-item:hover,
+.conversation-item.active {
+    border-color: #d4af37;
+    background: #292313;
+}
+
+.conversation-item.unread {
+    border-left: 4px solid #d4af37;
+}
+
+#conversationPanel {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 18px;
+    min-width: 0;
+}
+
+#conversationTitle {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+#adminMessages {
+    height: 320px;
+    overflow-y: auto;
+    background: #090909;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-message {
+    padding: 12px 15px;
+    border-radius: 10px;
+    max-width: 80%;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.admin-message.customer {
+    background: #252525;
+    color: #fff;
+    align-self: flex-start;
+}
+
+.admin-message.admin {
+    background: #d4af37;
+    color: #111;
+    align-self: flex-end;
+}
+
+#adminReplyForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+#adminReplyInput {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 85px;
+    background: #1a1a1a;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 12px;
+    resize: vertical;
+}
+
+#conversationPanel[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    #supportInbox {
+        grid-template-columns: 1fr;
+    }
+}
+/* Customer management */
+
+#customerStats {
+  background: #1c1c1c;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 15px 0;
+  color: #f5ce42;
+  font-weight: bold;
+}
+
+#customerSearch {
+  width: 100%;
+  box-sizing: border-box;
+  background: #222;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+#customerList {
+  display: grid;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.customer-card {
+  background: #1c1c1c;
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+
+.customer-card h3 {
+  color: #f5ce42;
+  margin-bottom: 8px;
+}
+
+.customer-active {
+  color: #4ade80;
+}
+
+.customer-suspended {
+  color: #ef4444;
+}
+
+.customer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.customer-actions button {
+  background: transparent;
+  color: #f5ce42;
+  border: 1px solid #d4af37;
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+/* Linked game accounts */
+
+.linked-accounts {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.linked-account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  background: #252525;
+  border: 1px solid #444;
+  border-radius: 6px;
+}
+
+.linked-account button {
+  background: transparent;
+  color: #ef4444;
+  border: 1px solid #ef4444;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+/* Game account selection dialog */
+
+.game-link-dialog {
+  width: 400px;
+  max-width: 90vw;
+  box-sizing: border-box;
+  background: #1c1c1c;
+  color: #ffffff;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.game-link-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.game-link-dialog h2 {
+  color: #f5ce42;
+  margin: 0 0 24px;
+}
+
+.game-link-dialog label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.game-link-dialog select,
+.game-link-dialog input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: #292929;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.game-link-dialog button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.game-link-dialog button:first-of-type {
+  background: #f5ce42;
+  color: #111;
+  border: none;
+  margin-bottom: 10px;
+}
+
+.game-link-dialog button:last-of-type {
+  background: transparent;
+  color: #ccc;
+  border: 1px solid #555;
+}
+
+/* Admin notifications */
+
+#notificationContainer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 340px;
+  max-width: calc(100vw - 40px);
+  z-index: 99999;
+  display: grid;
+  gap: 10px;
+}
+
+.admin-notification {
+  position: relative;
+  background: #1c1c1c;
+  color: #fff;
+  border: 1px solid #444;
+  border-left: 4px solid #4ade80;
+  border-radius: 9px;
+  padding: 16px 38px 16px 16px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+}
+
+.admin-notification.error {
+  border-left-color: #ef4444;
+}
+
+.admin-notification strong {
+  color: #4ade80;
+}
+
+.admin-notification.error strong {
+  color: #ef4444;
+}
+
+.admin-notification p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ddd;
+}
+
+.admin-notification button {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #aaa;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Support customer profile */
+
+#supportCustomerProfile {
+  background: #222;
+  border: 1px solid #444;
+  border-left: 3px solid #f5ce42;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+#supportCustomerProfile p {
+  color: #ddd;
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+#supportCustomerProfile strong {
+  color: #f5ce42;
+}
+
+#supportCustomerProfile h4 {
+  color: #f5ce42;
+  border-top: 1px solid #444;
+  padding-top: 12px;
+  margin: 12px 0 8px;
+}
+
+/* Customer management dialogs */
+
+.customer-dialog {
+  width: min(440px, calc(100% - 32px));
+  max-height: 85vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: #171717;
+  color: #f5f5f5;
+  border: 1px solid #c9a227;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 20px 70px #0009;
+  margin: auto;
+}
+
+.customer-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.customer-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.customer-dialog h2 {
+  color: #e8c45a;
+  font-size: 21px;
+  margin: 0;
+}
+
+.customer-dialog p {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.customer-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.customer-dialog input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  background: #101010;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.customer-dialog input:focus {
+  outline: none;
+  border-color: #e8c45a;
+}
+
+.customer-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.customer-dialog-actions button {
+  padding: 11px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.customer-dialog-actions button[type="button"] {
+  background: #292929;
+  color: #ddd;
+  border: 1px solid #444;
+}
+
+.customer-dialog-actions button[type="submit"] {
+  background: #e8c45a;
+  color: #111;
+  border: 1px solid #e8c45a;
+}
+
+button.customer-danger,
+.customer-dialog-actions button.customer-danger {
+  background: #351919;
+  color: #ff7777;
+  border: 1px solid #963737;
+}
+
+button.customer-danger:hover {
+  background: #572020;
+  color: #fff;
+}
+
+
+/* Support inbox notifications */
+
+.inbox-unread-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    margin-left: 8px;
+    box-sizing: border-box;
+    background: #d62828;
+    color: #fff;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.inbox-unread-badge[hidden] {
+    display: none !important;
+}
+
+.support-sound-button {
+    background: #222;
+    color: #e8c45a;
+    border: 1px solid #c9a227;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px;
+    cursor: pointer;
+}
+
+.support-sound-button[aria-pressed="false"] {
+    color: #999;
+    border-color: #555;
+}
+
+.admin-notification.message {
+    background: #1c1c1c;
+    color: #fff;
+    border: 1px solid #c9a227;
+    border-left: 4px solid #e8c45a;
+    box-shadow: 0 5px 25px #0006;
+}
+
+.admin-notification.message strong {
+    color: #e8c45a;
+}
+
+
+/* Support inbox pagination */
+
+#inboxPagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 0;
+    margin-top: 10px;
+    border-top: 1px solid #333;
+}
+
+#inboxPagination[hidden] {
+    display: none !important;
+}
+
+#inboxPagination span {
+    color: #bcbcbc;
+    font-size: 12px;
+    text-align: center;
+    flex: 1;
+}
+
+#inboxPagination button {
+    background: #d4af37;
+    color: #111;
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#inboxPagination button:disabled {
+    background: #222;
+    border-color: #333;
+    color: #777;
+    cursor: not-allowed;
+}
+
+
+/* Professional support inbox layout */
+
+#supportInbox {
+    display: grid;
+    grid-template-columns: minmax(220px, 30%) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+}
+
+#conversationSidebar {
+    display: flex;
+    flex-direction: column;
+    height: 620px;
+    min-width: 0;
+    min-height: 0;
+}
+
+#conversationList {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+}
+
+#inboxPagination {
+    flex-shrink: 0;
+}
+
+#conversationPanel {
+    display: flex;
+    flex-direction: column;
+    height: 620px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#conversationTitle {
+    flex-shrink: 0;
+}
+
+#supportCustomerProfile {
+    flex-shrink: 0;
+    max-height: 130px;
+    overflow-y: auto;
+}
+
+#adminMessages {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+#adminReplyForm {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+#adminReplyInput {
+    flex: 1;
+    min-width: 0;
+    min-height: 60px;
+    height: 60px;
+    resize: none;
+}
+
+#adminReplyForm button {
+    flex-shrink: 0;
+    width: auto;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    #supportInbox {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #conversationSidebar {
+        height: 240px;
+    }
+
+    #conversationPanel {
+        height: 520px;
+    }
+}
+
+/* Inbox filters and message management */
+
+#inboxFilters,
+#inboxActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+
+#inboxFilters button,
+#inboxActions button {
+    background: #222;
+    color: #ccc;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#inboxFilters button {
+    flex: 1;
+}
+
+#inboxFilters button.active,
+#inboxActions .inbox-star.active {
+    background: #d4af37;
+    border-color: #d4af37;
+    color: #111;
+}
+
+#inboxActions .inbox-delete {
+    background: #291719;
+    color: #e58b8b;
+    border-color: #693434;
+}
+
+.message-delete-button {
+    display: block;
+    margin: 5px 0 0 auto;
+    background: transparent;
+    border: none;
+    color: #d18a8a;
+    font-size: 11px;
+    padding: 4px 6px;
+    cursor: pointer;
+}
+
+.message-delete-button:hover {
+    color: #ff7777;
+    text-decoration: underline;
+}
+
+.inbox-confirm-dialog {
+    background: #181818;
+    color: #eee;
+    border: 1px solid #555;
+    border-radius: 12px;
+    padding: 24px;
+    width: min(420px, 90vw);
+    box-sizing: border-box;
+}
+
+.inbox-confirm-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.inbox-confirm-dialog h3 {
+    color: #d4af37;
+    margin-top: 0;
+}
+
+.inbox-confirm-dialog p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.inbox-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.inbox-confirm-actions button {
+    padding: 10px 15px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: #292929;
+    color: #eee;
+    cursor: pointer;
+}
+
+.inbox-confirm-actions .inbox-delete {
+    background: #a52d35;
+    border-color: #a52d35;
+    color: #fff;
+}

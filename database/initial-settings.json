@@ -1,0 +1,94 @@
+{
+  "games": [
+    {
+      "id": "gamevault",
+      "name": "Game Vault",
+      "agent": "https://agent.gamevault999.com/login",
+      "image": "gamevault.png",
+      "player": "https://download.gamevault999.com/",
+      "enabled": true
+    },
+    {
+      "id": "firekirin",
+      "name": "Fire Kirin",
+      "agent": "https://firekirin.xyz:8888/default.aspx?639314893652490008",
+      "image": "firekirin.png",
+      "player": "https://firekirin.com/",
+      "enabled": true
+    },
+    {
+      "id": "juwa",
+      "name": "Juwa",
+      "agent": "https://ht.juwa777.com/login",
+      "image": "juwa.png",
+      "player": "https://dl.juwa777.com/",
+      "enabled": true
+    },
+    {
+      "id": "milkyway",
+      "name": "Milky Ways",
+      "agent": "https://milkywayapp.xyz:8781/default.aspx?639314894320577440",
+      "image": "milkyway.png",
+      "player": "https://milkywayapp.xyz/",
+      "enabled": true
+    },
+    {
+      "id": "orion-stars",
+      "name": "Orion Stars",
+      "agent": "https://orionstars.vip:8781/default.aspx?639314894294272475",
+      "image": "orion-stars.png",
+      "player": "http://start.orionstars.vip:8580/index.html",
+      "enabled": true
+    },
+    {
+      "id": "blue-dragon",
+      "name": "Blue Dragon",
+      "agent": "https://agent.bluedragon777.com/Login.aspx",
+      "image": "blue-dragon.png",
+      "player": "http://app.bluedragon777.com/",
+      "enabled": true
+    },
+    {
+      "id": "cash-frenzy",
+      "name": "Cash Frenzy",
+      "agent": "https://agentserver.cashfrenzy777.com/admin/login",
+      "image": "cash-frenzy.png",
+      "player": "https://www.cashfrenzy777.com/",
+      "enabled": true
+    },
+    {
+      "id": "gameroom",
+      "name": "GameRoom Online",
+      "agent": "https://agentserver1.gameroom777.com/admin/login",
+      "image": "gameroom.png",
+      "player": "https://www.gameroom777.com/",
+      "enabled": true
+    },
+    {
+      "id": "highstake",
+      "name": "Highstake",
+      "agent": "https://ht.highstakesweeps.com/login",
+      "image": "highstake.png",
+      "player": "https://dl.highstakesweeps.com/",
+      "enabled": true
+    },
+    {
+      "id": "pandamaster",
+      "name": "Panda Master",
+      "agent": "https://pandamaster.vip/default.aspx?637813679673319920",
+      "image": "pandamaster.png",
+      "player": "https://pandamaster.vip:8888/index.html",
+      "enabled": true
+    }
+  ],
+  "social": {
+    "facebook": "https://www.facebook.com/RoyalEmberX",
+    "telegram": "https://t.me/Mrkeviin",
+    "whatsapp": "https://wa.me/13855154089"
+  },
+  "support": {
+    "enabled": true,
+    "welcomeMessage": "Welcome to Slots Room! How may we assist you today?"
+  },
+  "websiteName": "Slots Room"
+}

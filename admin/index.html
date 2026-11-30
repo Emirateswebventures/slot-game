@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slots Room | Admin Portal</title>
+    <link rel="stylesheet" href="/admin/style.css">
+    <script src="/admin/script.js" defer></script>
+</head>
+
+<body>
+
+<main class="admin-container">
+
+    <!-- Admin Login -->
+
+    <section id="loginSection" class="login-card">
+
+        <img src="/images/brand-original.jpg"
+             class="logo"
+             alt="Slots Room">
+
+        <h1>Admin Portal</h1>
+        <p class="subtitle">Authorized access only</p>
+
+        <form id="loginForm">
+
+            <label for="username">Username</label>
+
+            <input type="text"
+                   id="username"
+                   autocomplete="username"
+                   required>
+
+            <label for="password">Password</label>
+
+            <input type="password"
+                   id="password"
+                   autocomplete="current-password"
+                   required>
+
+            <button type="submit" id="loginButton">
+                Sign In
+            </button>
+
+            <p id="loginStatus" role="status"></p>
+
+        </form>
+
+        <a href="/">Back to Website</a>
+
+    </section>
+
+    <!-- Admin Dashboard -->
+
+    <section id="dashboard" hidden>
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Slots Room Admin</h1>
+                <p>Website Management Portal</p>
+            </div>
+
+            <button id="logoutButton">
+                Logout
+            </button>
+
+        </header>
+
+        <!-- Overview -->
+
+        <div class="dashboard-grid">
+
+            <article class="dashboard-card">
+                <h3>Total Games</h3>
+                <h2 id="totalGames">10</h2>
+            </article>
+
+            <article class="dashboard-card">
+                <h3>Active Games</h3>
+                <h2 id="activeGames">--</h2>
+            </article>
+
+            <article class="dashboard-card">
+                <h3>Social Platforms</h3>
+                <h2 id="socialCount">--</h2>
+            </article>
+
+            <article class="dashboard-card">
+                <h3>Support Status</h3>
+                <h2 id="supportStatus">--</h2>
+            </article>
+
+        </div>
+
+        <!-- Dashboard Navigation -->
+
+        <nav class="admin-nav">
+
+            <button type="button" data-section="gameSection">
+                Game Management
+            </button>
+
+            <button type="button" data-section="socialSection">
+                Social Media
+            </button>
+
+            <button type="button" data-section="supportSection">
+                Live Support
+            </button>
+<button type="button" data-section="inboxSection">
+    Support Inbox
+</button>
+<button type="button" data-section="customersSection">
+  Customers
+</button>
+
+            <a href="/" target="_blank" rel="noopener noreferrer">
+                View Website
+            </a>
+
+        </nav>
+
+        <form id="settingsForm">
+
+            <!-- Game Management -->
+
+            <section id="gameSection" class="settings-section">
+
+
+<div class="section-header">
+
+    <h2>Game Management</h2>
+
+    <button type="button" id="addGame">
+        + Add New Game
+    </button>
+
+</div>
+
+
+                <p>
+                    Manage game availability and access links.
+                </p>
+
+<div id="newGamePanel" class="new-game-panel" hidden>
+
+    <h3>Add New Game</h3>
+
+    <label for="newGameName">Game Name</label>
+    <input type="text"
+           id="newGameName"
+           maxlength="100"
+           placeholder="Enter game name">
+
+    <label for="newGameLogo">Game Logo</label>
+    <input type="file"
+           id="newGameLogo"
+           accept="image/png,image/jpeg,image/webp">
+
+    <img id="newGamePreview"
+         class="logo-preview"
+         alt="Game logo preview"
+         hidden>
+
+    <label for="newGamePlayer">Player Access URL</label>
+    <input type="url"
+           id="newGamePlayer"
+           placeholder="https://...">
+
+    <label for="newGameAgent">Agent Access URL</label>
+    <input type="url"
+           id="newGameAgent"
+           placeholder="https://...">
+
+    <label class="toggle-label">
+        <input type="checkbox"
+               id="newGameEnabled"
+               checked>
+        Enable this game
+    </label>
+
+    <div class="game-actions">
+
+        <button type="button" id="confirmAddGame">
+            Add Game
+        </button>
+
+        <button type="button" id="cancelAddGame">
+            Cancel
+        </button>
+
+    </div>
+
+    <p id="newGameStatus" role="status"></p>
+
+</div>
+
+                <div id="gameList"></div>
+
+            </section>
+
+            <!-- Social Media -->
+
+            <section id="socialSection"
+                     class="settings-section"
+                     hidden>
+
+                <h2>Social Media Settings</h2>
+
+                <label for="facebook">Facebook URL</label>
+
+                <input type="url"
+                       id="facebook"
+                       placeholder="https://facebook.com/...">
+
+                <label for="telegram">Telegram URL</label>
+
+                <input type="url"
+                       id="telegram"
+                       placeholder="https://t.me/...">
+
+                <label for="whatsapp">WhatsApp URL</label>
+
+                <input type="url"
+                       id="whatsapp"
+                       placeholder="https://wa.me/...">
+
+            </section>
+
+            <!-- Customer Support -->
+
+            <section id="supportSection"
+                     class="settings-section"
+                     hidden>
+
+                <h2>Live Support Settings</h2>
+
+                <label class="toggle-label">
+
+                    <input type="checkbox"
+                           id="supportEnabled">
+
+                    Enable Customer Support
+
+                </label>
+
+                <label for="welcomeMessage">
+                    Welcome Message
+                </label>
+
+                <textarea id="welcomeMessage"
+                          rows="5"
+                          maxlength="500"></textarea>
+
+            </section>
+            <!-- Live Support Inbox -->
+
+
+
+            <!-- Save Controls -->
+
+            <div class="save-bar">
+
+                <button type="button" id="reloadSettings">
+                    Reload Settings
+                </button>
+
+                <button type="submit" id="saveSettings" disabled>
+                    Save Changes
+                </button>
+
+                <p id="settingsStatus" role="status"></p>
+
+            </div>
+
+        </form>
+
+<section id="inboxSection" class="settings-section">
+
+    <h2>Live Support Inbox</h2>
+
+    <p>Manage customer conversations and replies.</p>
+
+    <button id="refreshInbox" type="button">
+        Refresh Inbox
+    </button>
+
+    <div id="supportInbox">
+
+        <div id="conversationSidebar">
+            <div id="conversationList">
+                <p>No conversations loaded.</p>
+            </div>
+        </div>
+
+        <div id="conversationPanel" hidden>
+
+            <h3 id="conversationTitle">
+                Customer Conversation
+            </h3>
+
+            <div id="adminMessages"></div>
+
+            <form id="adminReplyForm">
+
+                <textarea
+                    id="adminReplyInput"
+                    placeholder="Type your reply..."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Send Reply
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+<section id="customersSection" class="settings-section">
+
+  <h2>Customer Management</h2>
+
+  <p>Manage registered customers and linked game accounts.</p>
+
+  <div id="customerStats"></div>
+
+  <input type="search" id="customerSearch"
+    placeholder="Search customers...">
+
+  <button type="button" id="refreshCustomers">
+    Refresh Customers
+  </button>
+
+  <div id="customerList">
+    No customers loaded.
+  </div>
+
+</section>
+
+
+
+    </section>
+
+</main>
+
+</body>
+</html>
