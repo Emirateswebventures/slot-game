@@ -13,3 +13,5 @@ public-backup/
 data/*.json
 *.sql.gz
 *.dump
+
+releases/
