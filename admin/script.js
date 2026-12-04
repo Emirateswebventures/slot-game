@@ -37,6 +37,13 @@ function showLogin() {
     settings = null;
     $("loginSection").hidden = false;
     $("dashboard").hidden = true;
+
+    $("adminReplyInput").value = "";
+    $("adminAttachment").value = "";
+    $("adminFileSelection").hidden = true;
+    $("adminFileName").textContent = "";
+    $("adminUploadStatus").textContent = "";
+
     $("password").value = "";
     $("gameList").replaceChildren();
     $("settingsForm").reset();
@@ -743,6 +750,63 @@ checkSession();
 
     replyInput.maxLength = 2000;
 
+    const attachmentInput = $("adminAttachment");
+    const uploadStatus = $("adminUploadStatus");
+
+    let attachmentConversation = null;
+
+    function clearAdminAttachment() {
+        attachmentInput.value = "";
+        attachmentConversation = null;
+        $("adminFileName").textContent = "";
+        $("adminFileSelection").hidden = true;
+        uploadStatus.textContent = "";
+    }
+
+    $("adminAttach").onclick = () => {
+        if (selectedId && !sending && !inboxActionBusy) {
+            attachmentConversation = selectedId;
+            attachmentInput.click();
+        }
+    };
+
+    $("adminRemoveFile").onclick = () => {
+        if (!sending) clearAdminAttachment();
+    };
+
+    attachmentInput.onchange = () => {
+        const file = attachmentInput.files[0];
+
+        if (!file || attachmentConversation !== selectedId) {
+            clearAdminAttachment();
+            return;
+        }
+
+        const allowed = [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "application/pdf"
+        ];
+
+        if (!allowed.includes(file.type) ||
+            file.size > 10 * 1024 * 1024 ||
+            file.size === 0) {
+
+            clearAdminAttachment();
+
+            uploadStatus.textContent =
+                "Choose a JPG, PNG, WebP or PDF up to 10 MB.";
+            return;
+        }
+
+        $("adminFileName").textContent = file.name;
+        $("adminFileSelection").hidden = false;
+        uploadStatus.textContent = "";
+    };
+
+
+
     const inboxNav = document.querySelector(
         '[data-section="inboxSection"]'
     );
@@ -959,6 +1023,7 @@ checkSession();
             selectedId = null;
             detailCache = null;
             replyInput.value = "";
+                clearAdminAttachment();
             panel.hidden = true;
 
             loadInbox();
@@ -1010,6 +1075,7 @@ checkSession();
                 selectedId = null;
                 detailCache = null;
                 replyInput.value = "";
+                clearAdminAttachment();
                 panel.hidden = true;
 
                 loadInbox();
@@ -1074,6 +1140,7 @@ checkSession();
 
                 if (selectedId !== conversation.id) {
                     replyInput.value = '';
+                clearAdminAttachment();
                 }
 
                 selectedId = conversation.id;
@@ -1171,6 +1238,7 @@ checkSession();
             if (!messageId && selectedId === id) {
                 selectedId = null;
                 replyInput.value = "";
+                clearAdminAttachment();
                 panel.hidden = true;
             }
 
@@ -1359,7 +1427,39 @@ checkSession();
                 );
             };
 
-            bubble.append(text, time, removeMessage);
+
+
+            bubble.appendChild(text);
+
+            for (const attachment of message.attachments || []) {
+                const url =
+                    "/api/admin/conversations/" +
+                    encodeURIComponent(conversation.id) +
+                    "/attachments/" +
+                    encodeURIComponent(attachment.id);
+
+                const item = document.createElement("div");
+                item.className = "admin-chat-attachment";
+
+                if (attachment.mimeType.startsWith("image/")) {
+                    const image = document.createElement("img");
+                    image.src = url + "?preview=1";
+                    image.alt = attachment.name;
+                    image.loading = "lazy";
+                    item.appendChild(image);
+                }
+
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = attachment.name;
+                link.textContent = "↓ " + attachment.name;
+
+                item.appendChild(link);
+                bubble.appendChild(item);
+            }
+
+            bubble.append(time, removeMessage);
+
             messages.appendChild(bubble);
         }
 
@@ -1425,6 +1525,9 @@ checkSession();
             inboxFilter = "all";
             inboxPagination = null;
             globalUnread = 0;
+
+            clearAdminAttachment();
+            replyInput.value = "";
             seenMessages.clear();
             conversations = [];
             selectedId = null;
@@ -1533,6 +1636,7 @@ checkSession();
             conversations = [];
             selectedId = null;
             replyInput.value = '';
+                clearAdminAttachment();
             list.textContent = 'Unable to load inbox.';
             messages.replaceChildren();
             panel.hidden = true;
@@ -1542,43 +1646,90 @@ checkSession();
         }
     }
 
+
+
     replyForm.onsubmit = async event => {
         event.preventDefault();
 
-        if (!selectedId || sending || loading) return;
+        if (!selectedId || sending || loading ||
+            inboxActionBusy || $("dashboard").hidden) return;
 
+        const id = selectedId;
         const message = replyInput.value.trim();
+        const file = attachmentInput.files[0];
 
-        if (!message) return;
+        if (!message && !file) return;
+
+        if (file && attachmentConversation !== id) {
+            clearAdminAttachment();
+            uploadStatus.textContent =
+                "Conversation changed. Select the file again.";
+            return;
+        }
 
         sending = true;
-        replyInput.disabled = true;
+
+        const controls = [
+            replyInput,
+            attachmentInput,
+            $("adminAttach"),
+            $("adminRemoveFile"),
+            $("adminSendReply")
+        ];
+
+        controls.forEach(control => control.disabled = true);
+
+        uploadStatus.textContent =
+            file ? "Uploading attachment..." : "Sending...";
 
         try {
-            await inboxRequest(
-                '/api/admin/conversations/' +
-                encodeURIComponent(selectedId) +
-                '/reply',
-                {
-                    method: 'POST',
+            const base =
+                "/api/admin/conversations/" +
+                encodeURIComponent(id);
+
+            let response;
+
+            if (file) {
+                const body = new FormData();
+                body.append("attachment", file);
+
+                if (message) body.append("message", message);
+
+                response = await fetch(base + "/attachment", {
+                    method: "POST",
+                    body
+                });
+
+            } else {
+                response = await fetch(base + "/reply", {
+                    method: "POST",
                     headers: {
-                        'Content-Type': 'application/json'
+                        "Content-Type": "application/json"
                     },
                     body: JSON.stringify({ message })
-                }
-            );
+                });
+            }
 
-            replyInput.value = '';
+            const data = await response.json();
+
+            if (!response.ok || data.success === false) {
+                throw new Error(data.error || "Unable to send reply.");
+            }
+
+            if (selectedId === id) {
+                replyInput.value = "";
+                clearAdminAttachment();
+            }
 
         } catch (error) {
-            console.error('Reply error:', error);
-            alert('Unable to send reply. Please try again.');
+            uploadStatus.textContent = error.message;
 
         } finally {
             sending = false;
-            replyInput.disabled = false;
+
+            controls.forEach(control => control.disabled = false);
+
             await loadInbox();
-            replyInput.focus();
         }
     };
 

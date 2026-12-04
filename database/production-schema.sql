@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 4RPI0BJpdwFxP4RnWC9FVo9uyNNqNjAKmJGvCctnPfGFOFkZyurKPE9Fi1eKnjI
+\restrict txCMUJaIC2tN19kNjC7Agzc9tgC8Ey3ePApO99Y96IKg9nKGBfGcms5JYn0XlMr
 
 -- Dumped from database version 17.12 (Homebrew)
 -- Dumped by pg_dump version 17.12 (Homebrew)
@@ -141,6 +141,24 @@ CREATE TABLE public.games (
 
 
 --
+-- Name: message_attachments; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.message_attachments (
+    id text NOT NULL,
+    message_id text NOT NULL,
+    original_name text NOT NULL,
+    mime_type text NOT NULL,
+    file_size integer NOT NULL,
+    file_data bytea NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT message_attachments_check CHECK ((octet_length(file_data) = file_size)),
+    CONSTRAINT message_attachments_file_size_check CHECK (((file_size >= 1) AND (file_size <= 10485760))),
+    CONSTRAINT message_attachments_mime_type_check CHECK ((mime_type = ANY (ARRAY['image/jpeg'::text, 'image/png'::text, 'image/webp'::text, 'application/pdf'::text])))
+);
+
+
+--
 -- Name: messages; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -213,6 +231,14 @@ ALTER TABLE ONLY public.games
 
 
 --
+-- Name: message_attachments message_attachments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.message_attachments
+    ADD CONSTRAINT message_attachments_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: messages messages_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -233,6 +259,13 @@ ALTER TABLE ONLY public.settings
 --
 
 CREATE INDEX idx_admin_sessions_expire ON public.admin_sessions USING btree (expire);
+
+
+--
+-- Name: idx_attachments_message; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_attachments_message ON public.message_attachments USING btree (message_id);
 
 
 --
@@ -335,6 +368,14 @@ ALTER TABLE ONLY public.game_accounts
 
 
 --
+-- Name: message_attachments message_attachments_message_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.message_attachments
+    ADD CONSTRAINT message_attachments_message_id_fkey FOREIGN KEY (message_id) REFERENCES public.messages(id) ON DELETE CASCADE;
+
+
+--
 -- Name: messages messages_conversation_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -346,4 +387,4 @@ ALTER TABLE ONLY public.messages
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 4RPI0BJpdwFxP4RnWC9FVo9uyNNqNjAKmJGvCctnPfGFOFkZyurKPE9Fi1eKnjI
+\unrestrict txCMUJaIC2tN19kNjC7Agzc9tgC8Ey3ePApO99Y96IKg9nKGBfGcms5JYn0XlMr

@@ -304,19 +304,32 @@
 
             <div id="adminMessages"></div>
 
+
+            <div id="adminFileSelection" hidden>
+                <span id="adminFileName"></span>
+                <button id="adminRemoveFile" type="button"
+                    aria-label="Remove attachment">×</button>
+            </div>
+
+            <div id="adminUploadStatus" role="status"></div>
+
             <form id="adminReplyForm">
+                <button id="adminAttach" type="button"
+                    title="Attach a file"
+                    aria-label="Attach a file">📎</button>
 
-                <textarea
-                    id="adminReplyInput"
+                <input id="adminAttachment" type="file" hidden
+                    accept="image/jpeg,image/png,image/webp,application/pdf">
+
+                <textarea id="adminReplyInput"
                     placeholder="Type your reply..."
-                    required
-                ></textarea>
+                    maxlength="2000"></textarea>
 
-                <button type="submit">
+                <button id="adminSendReply" type="submit">
                     Send Reply
                 </button>
-
             </form>
+
 
         </div>
 

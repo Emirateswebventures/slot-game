@@ -1225,3 +1225,75 @@ body:has(#panel:not([hidden])) .social-links {
         box-shadow: 0 0 15px #e8c45a;
     }
 }
+
+
+/* Customer chat attachments */
+
+#chatFile[hidden],
+#chatFileSelection[hidden] {
+    display: none !important;
+}
+
+#panel #chatAttach {
+    padding: 8px 10px;
+    font-size: 19px;
+    min-width: 42px;
+}
+
+#chatFileSelection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #29251b;
+    border-top: 1px solid #665323;
+    font-size: 12px;
+}
+
+#chatFileName {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #f5d77b;
+}
+
+#chatRemoveFile {
+    padding: 2px 9px;
+    flex-shrink: 0;
+}
+
+#chatUploadStatus {
+    color: #f5d77b;
+    font-size: 12px;
+    padding: 6px 12px;
+    overflow-wrap: anywhere;
+}
+
+#chatUploadStatus:empty {
+    display: none;
+}
+
+.chat-attachment {
+    display: block;
+    margin-top: 8px;
+    padding: 8px;
+    background: #242424;
+    border: 1px solid #665323;
+    border-radius: 8px;
+}
+
+.chat-attachment img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.chat-attachment a {
+    color: #f5d77b;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}

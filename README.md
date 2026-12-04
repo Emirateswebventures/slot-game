@@ -124,3 +124,99 @@ Payment processing: Manual and external.
 The operator is responsible for applicable
 licensing, age restrictions, privacy and
 regulatory compliance before public operation.
+
+## Version 1.1.0 — Support Attachments
+
+### Features
+
+- Two-way file sharing between customers and administrators.
+- JPG, PNG, WebP and PDF attachments.
+- Maximum upload size of 10 MiB per file.
+- Image previews and private downloads.
+- Persistent attachment history in PostgreSQL.
+- Conversation-based attachment access control.
+- Automatic attachment removal when messages are deleted.
+- ClamAV malware screening.
+
+### Malware Protection
+
+Production installations require a working ClamAV scanner.
+
+Scanner requirements:
+
+- TCP address: 127.0.0.1
+- TCP port: 3310
+- StreamMaxLength: 20M
+- MaxFileSize: 20M
+- MaxScanSize: 100M
+
+Never expose the scanner port publicly.
+
+Enable automatic malware definition updates using FreshClam.
+Configure 12 update checks per day and NotifyClamd.
+
+For local testing, start ClamAV and FreshClam in separate terminals:
+
+    clamd --foreground
+
+    freshclam --daemon --foreground
+
+Enable local attachment scanning with:
+
+    ATTACHMENT_SCAN_REQUIRED=true
+
+Production mode enforces scanning regardless of this setting.
+
+If the scanner is unavailable, attachment uploads return HTTP 503.
+Detected malware is rejected before database storage.
+
+### Upgrading from Version 1.0.0
+
+1. Stop the application.
+2. Create and verify a complete database backup.
+3. Install the updated application files.
+4. Run npm ci.
+5. Apply the database migration as the database owner:
+
+    psql -v ON_ERROR_STOP=1 -d slots_room \
+      -f database/migrations/001-support-attachments.sql
+
+6. Configure and start ClamAV and FreshClam.
+7. Restart the application.
+8. Verify existing accounts, conversations and attachment functionality.
+
+The migration assumes the database application role is slots_app.
+
+Fresh installations should use database/production-schema.sql
+and the standard database initialization procedure.
+
+### Attachment Storage and Backups
+
+Attachments are stored privately inside PostgreSQL.
+
+Database backups include attachment contents.
+Protect backups with restricted access and encryption.
+
+Monitor database growth, disk capacity and backup size.
+Define an appropriate attachment retention policy.
+
+### Production Deployment Requirements
+
+- HTTPS and a correctly configured reverse proxy.
+- Request body limits compatible with 10 MiB file uploads.
+- Secure environment variables and database credentials.
+- Automatic startup and monitoring of security services.
+- Current malware definitions.
+- Regular encrypted backups and recovery testing.
+- Applicable licensing, privacy and regulatory compliance.
+
+Malware scanning reduces risk but cannot guarantee that every
+uploaded file is safe.
+
+### Verification Limitations
+
+Version 1.1.0 has been tested in a local development environment.
+
+Production capacity, automatic service startup after reboot,
+future malware definition downloads and upgrades of populated
+production databases require deployment-specific verification.

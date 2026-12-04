@@ -636,6 +636,201 @@ app.post("/api/support/messages", supportMessageLimiter, async (req, res) => {
         });
     }
 });
+
+const {
+    receiveAttachment,
+    validateAttachment
+} = require("./routes/supportAttachments");
+
+const attachmentLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        success: false,
+        error: "Too many uploads. Please wait a moment."
+    }
+});
+
+async function sendSupportAttachment(req, res, sender) {
+    try {
+        const message = req.body?.message || "";
+
+        if (
+            typeof message !== "string" ||
+            message.length > 2000
+        ) {
+            return res.status(400).json({
+                success: false,
+                error: "Invalid message."
+            });
+        }
+
+        let conversationId;
+
+        if (sender === "customer") {
+            const settings = await readSettings();
+
+            if (!settings.support.enabled) {
+                return res.status(403).json({
+                    success: false,
+                    error: "Support is currently unavailable."
+                });
+            }
+
+            conversationId = getConversationId(req);
+        } else {
+            conversationId = req.params.id;
+
+            if (!await conversationExists(conversationId)) {
+                return res.status(404).json({
+                    success: false,
+                    error: "Conversation not found."
+                });
+            }
+        }
+
+        let attachment;
+
+        try {
+
+attachment = await validateAttachment(req.file);
+        } catch (error) {
+            if (error.code === "ATTACHMENT_SCANNER_UNAVAILABLE") {
+                return res.status(503).json({
+                    success: false,
+                    error: "File uploads are temporarily unavailable. Please try again later."
+                });
+            }
+
+            if (error.code === "ATTACHMENT_SECURITY_REJECTED") {
+                return res.status(400).json({
+                    success: false,
+                    error: "Attachment rejected for security reasons."
+                });
+            }
+
+            return res.status(400).json({
+                success: false,
+                error: "Invalid or unsupported attachment."
+            });
+        }
+
+
+        await addMessage(conversationId, {
+            id: crypto.randomUUID(),
+            sender,
+            text: message.trim() || "Sent an attachment",
+            createdAt: new Date().toISOString(),
+            read: false
+        }, attachment);
+
+        res.json({
+            success: true,
+            message: "Attachment sent successfully."
+        });
+
+    } catch (error) {
+        console.error("Attachment upload failed:", error.code);
+
+        res.status(500).json({
+            success: false,
+            error: "Unable to send attachment."
+        });
+    }
+}
+
+app.post(
+    "/api/support/messages/attachment",
+    attachmentLimiter,
+    receiveAttachment,
+    (req, res) => sendSupportAttachment(req, res, "customer")
+);
+
+app.post(
+    "/api/admin/conversations/:id/attachment",
+    requireAdmin,
+    attachmentLimiter,
+    receiveAttachment,
+    (req, res) => sendSupportAttachment(req, res, "admin")
+);
+
+
+async function downloadSupportAttachment(req, res, isAdmin) {
+    try {
+        const attachmentId = req.params.attachmentId;
+
+        if (!/^[a-f0-9-]{36}$/i.test(attachmentId)) {
+            return res.status(404).end();
+        }
+
+        const conversationId = isAdmin
+            ? req.params.id
+            : getConversationId(req, false);
+
+        if (!conversationId) {
+            return res.status(404).end();
+        }
+
+        const result = await sessionPool.query(`
+            SELECT
+                a.original_name,
+                a.mime_type,
+                a.file_data
+            FROM message_attachments a
+            INNER JOIN messages m
+                ON m.id = a.message_id
+            WHERE a.id = $1
+            AND m.conversation_id = $2
+        `, [attachmentId, conversationId]);
+
+        if (!result.rowCount) {
+            return res.status(404).end();
+        }
+
+        const attachment = result.rows[0];
+
+        res.set({
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy": "default-src 'none'; sandbox"
+        });
+
+        const preview =
+            req.query.preview === "1" &&
+            attachment.mime_type.startsWith("image/");
+
+        if (preview) {
+            res.type(attachment.mime_type);
+        } else {
+            res.attachment(attachment.original_name);
+            res.type("application/octet-stream");
+        }
+
+        res.send(attachment.file_data);
+
+    } catch (error) {
+        console.error("Attachment download failed:", error.code);
+
+        res.status(500).json({
+            success: false,
+            error: "Unable to retrieve attachment."
+        });
+    }
+}
+
+app.get(
+    "/api/support/messages/attachments/:attachmentId",
+    (req, res) => downloadSupportAttachment(req, res, false)
+);
+
+app.get(
+    "/api/admin/conversations/:id/attachments/:attachmentId",
+    requireAdmin,
+    (req, res) => downloadSupportAttachment(req, res, true)
+);
+
 app.post("/api/support/messages/read", async (req, res) => {
     try {
         const messageIds = req.body?.messageIds;

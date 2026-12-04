@@ -94,7 +94,24 @@
         <div id="messages" aria-live="polite">
             <p>Local simulation only. Do not enter personal information.</p>
         </div>
-        <form><input aria-label="Message" placeholder="Type your message..." required maxlength="300"><button>Send</button>
+
+        <div id="chatFileSelection" hidden>
+            <span id="chatFileName"></span>
+            <button id="chatRemoveFile" type="button"
+                aria-label="Remove attachment">×</button>
+        </div>
+        <div id="chatUploadStatus" role="status"></div>
+        <form>
+            <button id="chatAttach" type="button"
+                aria-label="Attach a file" title="Attach a file">
+                📎
+            </button>
+            <input id="chatText" aria-label="Message"
+                placeholder="Type your message..." maxlength="300">
+            <input id="chatFile" type="file" hidden
+                accept="image/jpeg,image/png,image/webp,application/pdf">
+            <button id="chatSend" type="submit">Send</button>
+
         </form>
     </section>
 

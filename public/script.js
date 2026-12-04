@@ -121,6 +121,10 @@ function resetChatNotifications() {
     cachedChatMessages = [];
     lastChatSignature = null;
     chatGeneration++;
+    clearChatAttachment();
+    $('chatText').value = '';
+    $('chatUploadStatus').textContent = '';
+
     chatUnreadIds.clear();
 
     $("messages").querySelectorAll(".chat-message")
@@ -254,6 +258,32 @@ async function loadChatMessages() {
                     ? 'You: '
                     : 'Support: ') + message.text;
 
+
+            for (const attachment of message.attachments || []) {
+                const url =
+                    '/api/support/messages/attachments/' +
+                    encodeURIComponent(attachment.id);
+
+                const item = document.createElement('span');
+                item.className = 'chat-attachment';
+
+                if (attachment.mimeType.startsWith('image/')) {
+                    const image = document.createElement('img');
+                    image.src = url + '?preview=1';
+                    image.alt = attachment.name;
+                    image.loading = 'lazy';
+                    item.appendChild(image);
+                }
+
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = attachment.name;
+                link.textContent = '↓ ' + attachment.name;
+
+                item.appendChild(link);
+                p.appendChild(item);
+            }
+
             container.appendChild(p);
         }
 
@@ -281,48 +311,132 @@ $('close').onclick = () => {
     $('panel').hidden = true;
 };
 
+
 const chatForm = $('panel').querySelector('form');
+const chatFile = $('chatFile');
+const chatText = $('chatText');
+const chatUploadStatus = $('chatUploadStatus');
 
-if (chatForm) {
-    chatForm.onsubmit = async e => {
-        e.preventDefault();
+function clearChatAttachment() {
+    chatFile.value = '';
+    $('chatFileName').textContent = '';
+    $('chatFileSelection').hidden = true;
+}
 
-        if (chatSending) return;
+$('chatAttach').onclick = () => {
+    if (!chatSending) chatFile.click();
+};
 
-        const input = chatForm.querySelector('input');
-        const message = input.value.trim();
+$('chatRemoveFile').onclick = () => {
+    if (!chatSending) clearChatAttachment();
+};
 
-        if (!message) return;
+chatFile.onchange = () => {
+    const file = chatFile.files[0];
 
-        chatSending = true;
-        input.disabled = true;
+    chatUploadStatus.textContent = '';
 
-        try {
-            const response = await fetch('/api/support/messages', {
+    if (!file) {
+        clearChatAttachment();
+        return;
+    }
+
+    const allowed = [
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'application/pdf'
+    ];
+
+    if (!allowed.includes(file.type) ||
+        file.size > 10 * 1024 * 1024 ||
+        file.size === 0) {
+
+        clearChatAttachment();
+
+        chatUploadStatus.textContent =
+            'Choose a JPG, PNG, WebP or PDF up to 10 MB.';
+        return;
+    }
+
+    $('chatFileName').textContent = file.name;
+    $('chatFileSelection').hidden = false;
+};
+
+chatForm.onsubmit = async e => {
+    e.preventDefault();
+
+    if (chatSending) return;
+
+    const message = chatText.value.trim();
+    const file = chatFile.files[0];
+
+    if (!message && !file) return;
+
+    const generation = chatGeneration;
+
+    chatSending = true;
+
+    const controls = [
+        chatText,
+        chatFile,
+        $('chatAttach'),
+        $('chatRemoveFile'),
+        $('chatSend')
+    ];
+
+    controls.forEach(control => control.disabled = true);
+
+    chatUploadStatus.textContent =
+        file ? 'Uploading attachment...' : 'Sending...';
+
+    try {
+        let response;
+
+        if (file) {
+            const body = new FormData();
+
+            body.append('attachment', file);
+
+            if (message) body.append('message', message);
+
+            response = await fetch(
+                '/api/support/messages/attachment',
+                { method: 'POST', body }
+            );
+        } else {
+            response = await fetch('/api/support/messages', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({ message })
             });
-
-            if (!response.ok) {
-                throw new Error('Message delivery failed');
-            }
-
-            input.value = '';
-
-            await loadChatMessages();
-
-        } catch (error) {
-            alert('Unable to send message. Please try again.');
-        } finally {
-            chatSending = false;
-            input.disabled = false;
-            input.focus();
         }
-    };
-}
+
+        const data = await response.json();
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.error || 'Unable to send.');
+        }
+
+        if (generation === chatGeneration) {
+            chatText.value = '';
+            clearChatAttachment();
+            chatUploadStatus.textContent = '';
+            await loadChatMessages();
+        }
+
+    } catch (error) {
+        if (generation === chatGeneration) {
+            chatUploadStatus.textContent =
+                error.message || 'Delivery failed. Try again.';
+        }
+    } finally {
+        chatSending = false;
+        controls.forEach(control => control.disabled = false);
+    }
+};
 
 async function scheduleChatPolling() {
     const delay = document.hidden

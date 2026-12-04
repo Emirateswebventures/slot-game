@@ -7,7 +7,19 @@ async function getMessages(conversationId) {
             sender,
             text,
             created_at AS "createdAt",
-            read
+            read,
+        COALESCE((
+    SELECT jsonb_agg(
+        jsonb_build_object(
+            'id', a.id,
+            'name', a.original_name,
+            'mimeType', a.mime_type,
+            'size', a.file_size
+        ) ORDER BY a.created_at, a.id
+    )
+    FROM message_attachments a
+    WHERE a.message_id = messages.id
+), '[]'::jsonb) AS attachments
         FROM messages
         WHERE conversation_id = $1
         ORDER BY created_at ASC, id ASC
@@ -16,7 +28,7 @@ async function getMessages(conversationId) {
     return result.rows;
 }
 
-async function addMessage(conversationId, message) {
+async function addMessage(conversationId, message, attachment = null) {
     const client = await pool.connect();
 
     try {
@@ -55,6 +67,27 @@ async function addMessage(conversationId, message) {
             conversationId,
             message.createdAt || new Date()
         ]);
+
+        if (attachment) {
+            await client.query(`
+                INSERT INTO message_attachments (
+                    id,
+                    message_id,
+                    original_name,
+                    mime_type,
+                    file_size,
+                    file_data
+                )
+                VALUES ($1, $2, $3, $4, $5, $6)
+            `, [
+                attachment.id,
+                message.id,
+                attachment.originalName,
+                attachment.mimeType,
+                attachment.buffer.length,
+                attachment.buffer
+            ]);
+        }
 
         await client.query("COMMIT");
 
@@ -169,7 +202,19 @@ async function getConversationSnapshot(id, knownRevision) {
                 sender,
                 text,
                 created_at AS "createdAt",
-                read
+                read,
+            COALESCE((
+    SELECT jsonb_agg(
+        jsonb_build_object(
+            'id', a.id,
+            'name', a.original_name,
+            'mimeType', a.mime_type,
+            'size', a.file_size
+        ) ORDER BY a.created_at, a.id
+    )
+    FROM message_attachments a
+    WHERE a.message_id = messages.id
+), '[]'::jsonb) AS attachments
             FROM messages
             WHERE conversation_id = $1
             ORDER BY created_at ASC, id ASC
