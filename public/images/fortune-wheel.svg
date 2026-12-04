@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff1b0"/>
+        <stop offset=".25" stop-color="#d4af37"/>
+        <stop offset=".5" stop-color="#8c6017"/>
+        <stop offset=".75" stop-color="#f8d879"/>
+        <stop offset="1" stop-color="#b58a25"/>
+    </linearGradient>
+    <radialGradient id="dark">
+        <stop offset="0" stop-color="#3b3020"/>
+        <stop offset="1" stop-color="#111111"/>
+    </radialGradient>
+</defs>
+<circle cx="120" cy="120" r="117" fill="url(#gold)"/>
+<circle cx="120" cy="120" r="108" fill="#141414" stroke="#f4d477" stroke-width="2"/>
+
+<path d="M120 120 L120.00 19.00 A101 101 0 0 1 191.42 48.58 Z" fill="url(#gold)" stroke="#c49a38" stroke-width="1.5"/>
+<text x="120" y="52" transform="rotate(22.5 120 120)" fill="#241704" font-size="26" font-family="serif" font-weight="bold" text-anchor="middle">★</text>
+<path d="M120 120 L191.42 48.58 A101 101 0 0 1 221.00 120.00 Z" fill="url(#dark)" stroke="#c49a38" stroke-width="1.5"/>
+<text x="120" y="52" transform="rotate(67.5 120 120)" fill="#ffe09a" font-size="26" font-family="serif" font-weight="bold" text-anchor="middle">♦</text>
+<path d="M120 120 L221.00 120.00 A101 101 0 0 1 191.42 191.42 Z" fill="url(#gold)" stroke="#c49a38" stroke-width="1.5"/>
+<text x="120" y="52" transform="rotate(112.5 120 120)" fill="#241704" font-size="26" font-family="serif" font-weight="bold" text-anchor="middle">7</text>
+<path d="M120 120 L191.42 191.42 A101 101 0 0 1 120.00 221.00 Z" fill="url(#dark)" stroke="#c49a38" stroke-width="1.5"/>
+<text x="120" y="52" transform="rotate(157.5 120 120)" fill="#ffe09a" font-size="26" font-family="serif" font-weight="bold" text-anchor="middle">♛</text>
+<path d="M120 120 L120.00 221.00 A101 101 0 0 1 48.58 191.42 Z" fill="url(#gold)" stroke="#c49a38" stroke-width="1.5"/>
+<text x="120" y="52" transform="rotate(202.5 120 120)" fill="#241704" font-size="26" font-family="serif" font-weight="bold" text-anchor="middle">★</text>
+<path d="M120 120 L48.58 191.42 A101 101 0 0 1 19.00 120.00 Z" fill="url(#dark)" stroke="#c49a38" stroke-width="1.5"/>
+<text x="120" y="52" transform="rotate(247.5 120 120)" fill="#ffe09a" font-size="26" font-family="serif" font-weight="bold" text-anchor="middle">♦</text>
+<path d="M120 120 L19.00 120.00 A101 101 0 0 1 48.58 48.58 Z" fill="url(#gold)" stroke="#c49a38" stroke-width="1.5"/>
+<text x="120" y="52" transform="rotate(292.5 120 120)" fill="#241704" font-size="26" font-family="serif" font-weight="bold" text-anchor="middle">7</text>
+<path d="M120 120 L48.58 48.58 A101 101 0 0 1 120.00 19.00 Z" fill="url(#dark)" stroke="#c49a38" stroke-width="1.5"/>
+<text x="120" y="52" transform="rotate(337.5 120 120)" fill="#ffe09a" font-size="26" font-family="serif" font-weight="bold" text-anchor="middle">♛</text>
+<circle cx="232.00" cy="120.00" r="2.3" fill="#fff1b0"/>
+<circle cx="229.85" cy="141.85" r="2.3" fill="#fff1b0"/>
+<circle cx="223.47" cy="162.86" r="2.3" fill="#fff1b0"/>
+<circle cx="213.12" cy="182.22" r="2.3" fill="#fff1b0"/>
+<circle cx="199.20" cy="199.20" r="2.3" fill="#fff1b0"/>
+<circle cx="182.22" cy="213.12" r="2.3" fill="#fff1b0"/>
+<circle cx="162.86" cy="223.47" r="2.3" fill="#fff1b0"/>
+<circle cx="141.85" cy="229.85" r="2.3" fill="#fff1b0"/>
+<circle cx="120.00" cy="232.00" r="2.3" fill="#fff1b0"/>
+<circle cx="98.15" cy="229.85" r="2.3" fill="#fff1b0"/>
+<circle cx="77.14" cy="223.47" r="2.3" fill="#fff1b0"/>
+<circle cx="57.78" cy="213.12" r="2.3" fill="#fff1b0"/>
+<circle cx="40.80" cy="199.20" r="2.3" fill="#fff1b0"/>
+<circle cx="26.88" cy="182.22" r="2.3" fill="#fff1b0"/>
+<circle cx="16.53" cy="162.86" r="2.3" fill="#fff1b0"/>
+<circle cx="10.15" cy="141.85" r="2.3" fill="#fff1b0"/>
+<circle cx="8.00" cy="120.00" r="2.3" fill="#fff1b0"/>
+<circle cx="10.15" cy="98.15" r="2.3" fill="#fff1b0"/>
+<circle cx="16.53" cy="77.14" r="2.3" fill="#fff1b0"/>
+<circle cx="26.88" cy="57.78" r="2.3" fill="#fff1b0"/>
+<circle cx="40.80" cy="40.80" r="2.3" fill="#fff1b0"/>
+<circle cx="57.78" cy="26.88" r="2.3" fill="#fff1b0"/>
+<circle cx="77.14" cy="16.53" r="2.3" fill="#fff1b0"/>
+<circle cx="98.15" cy="10.15" r="2.3" fill="#fff1b0"/>
+<circle cx="120.00" cy="8.00" r="2.3" fill="#fff1b0"/>
+<circle cx="141.85" cy="10.15" r="2.3" fill="#fff1b0"/>
+<circle cx="162.86" cy="16.53" r="2.3" fill="#fff1b0"/>
+<circle cx="182.22" cy="26.88" r="2.3" fill="#fff1b0"/>
+<circle cx="199.20" cy="40.80" r="2.3" fill="#fff1b0"/>
+<circle cx="213.12" cy="57.78" r="2.3" fill="#fff1b0"/>
+<circle cx="223.47" cy="77.14" r="2.3" fill="#fff1b0"/>
+<circle cx="229.85" cy="98.15" r="2.3" fill="#fff1b0"/>
+
+<circle cx="120" cy="120" r="26" fill="url(#gold)"/>
+<circle cx="120" cy="120" r="20" fill="#171717" stroke="#ffe29a" stroke-width="2"/>
+<circle cx="120" cy="120" r="9" fill="url(#gold)"/>
+</svg>

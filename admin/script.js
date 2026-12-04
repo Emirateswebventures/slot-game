@@ -203,6 +203,91 @@ function updateStatistics() {
         settings.support.enabled ? "Enabled" : "Disabled";
 }
 
+// Homepage management
+
+function updateWinnerRows() {
+    const count = Number($("winnerCount").value);
+
+    for (let i = 1; i <= 4; i++) {
+        $("winnerRow" + i).hidden = i > count;
+    }
+}
+
+$("winnerCount").addEventListener(
+    "change", updateWinnerRows
+);
+
+function renderHomepageSettings() {
+    const homepage = settings.homepage || {};
+
+    $("fortuneWheelEnabled").checked =
+        homepage.fortuneWheelEnabled ?? true;
+
+    $("slotMachineEnabled").checked =
+        homepage.slotMachineEnabled ?? true;
+
+    $("winnersEnabled").checked =
+        homepage.winnersEnabled ?? false;
+
+    $("winnerCount").value =
+        homepage.winnerCount || 3;
+
+    $("winnerHeading").value =
+        homepage.winnerHeading || "Yesterday's Top Winners";
+
+    $("fireworksEnabled").checked =
+        homepage.fireworksEnabled ?? true;
+
+    $("fireworksDuration").value =
+        homepage.fireworksDuration || 6;
+
+    for (let i = 1; i <= 4; i++) {
+        const winner = (homepage.winners || [])[i - 1];
+
+        $("winnerName" + i).value =
+            winner ? winner.name : "";
+
+        $("winnerAmount" + i).value =
+            winner ? winner.amount.toFixed(2) : "";
+    }
+
+    updateWinnerRows();
+}
+
+function collectHomepageSettings() {
+    const count = Number($("winnerCount").value);
+    const winners = [];
+
+    for (let i = 1; i <= count; i++) {
+        const name = $("winnerName" + i).value.trim();
+        const amount = $("winnerAmount" + i).value.trim();
+
+        if (!name && !amount) continue;
+
+        winners.push({
+            name,
+            amount: Number(amount)
+        });
+    }
+
+    return {
+        fortuneWheelEnabled:
+            $("fortuneWheelEnabled").checked,
+        slotMachineEnabled:
+            $("slotMachineEnabled").checked,
+        winnersEnabled:
+            $("winnersEnabled").checked,
+        winnerCount: count,
+        winnerHeading:
+            $("winnerHeading").value.trim(),
+        fireworksEnabled:
+            $("fireworksEnabled").checked,
+        fireworksDuration:
+            Number($("fireworksDuration").value),
+        winners
+    };
+}
+
 // Preserve unsaved form changes
 
 function collectSettings() {
@@ -226,6 +311,8 @@ function collectSettings() {
         enabled: $("supportEnabled").checked,
         welcomeMessage: $("welcomeMessage").value.trim()
     };
+
+    settings.homepage = collectHomepageSettings();
 }
 
 // Create form fields
@@ -596,6 +683,7 @@ $("confirmAddGame").onclick = async () => {
 
 function renderSettings() {
     renderGames();
+    renderHomepageSettings();
 
     $("facebook").value = settings.social.facebook;
     $("telegram").value = settings.social.telegram;

@@ -1343,3 +1343,84 @@ button.customer-danger:hover {
         height: 620px;
     }
 }
+
+/* Homepage Management Styles */
+
+#homepageSection h2 {
+    color: #d4af37;
+    margin-bottom: 24px;
+}
+
+#homepageSection h3 {
+    color: #d4af37;
+    margin: 20px 0 12px;
+}
+
+#homepageSection label {
+    display: block;
+    margin: 12px 0 8px;
+}
+
+#homepageSection input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #d4af37;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+#homepageSection input:not([type="checkbox"]),
+#homepageSection select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background: #171717;
+    color: #f5f5f5;
+    border: 1px solid #66552b;
+    border-radius: 8px;
+}
+
+#homepageSection input:focus,
+#homepageSection select:focus {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+}
+
+#homepageSection p {
+    color: #b5b5b5;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#winnerFields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+}
+
+.homepage-winner {
+    background: #1b1b1b;
+    border: 1px solid #66552b;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.homepage-winner h3 {
+    margin-top: 0 !important;
+}
+
+#homepageSection[hidden],
+.homepage-winner[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    #winnerFields {
+        grid-template-columns: 1fr;
+    }
+
+    .homepage-winner {
+        padding: 12px;
+    }
+}

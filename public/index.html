@@ -11,12 +11,87 @@
 <body>
     <header><a href="#home">SLOTS<span>ROOM</span></a><button id="brand" type="button">Login</button></header>
     <main id="home">
-        <section class="hero"><img id="logo" src="images/brand-original.jpg" alt="Slots Room">
-            <div><small>    WELCOME TO SLOTS ROOM</small>
+        <section class="hero">
+            <div id="heroFortuneWheel"
+                 class="hero-fortune-wheel"
+                 aria-hidden="true"
+                 hidden>
+                <div class="fortune-pointer"></div>
+                <img src="images/fortune-wheel.svg"
+                     alt="" width="240" height="240">
+            </div>
+            <img id="logo" src="images/brand-original.jpg" alt="Slots Room">
+            <div><small>    WELCOME TO</small>
                 <h1>Slots Room</h1>
                 <p>Your Trusted Agent</p><a class="button" href="#games">Check our Games</a>
             </div>
+
+    <div id="heroSlotMachine"
+         class="hero-slot-machine"
+         aria-hidden="true"
+         hidden>
+        <img src="images/slot-machine.svg"
+             alt="" width="280" height="250">
+        <div class="slot-reels">
+            <div class="slot-reel">
+                <div class="reel-strip">
+                    <span>♦</span>
+                    <span>★</span>
+                    <span>♛</span>
+                    <span>7</span>
+                    <span>♦</span>
+                </div>
+            </div>
+            <div class="slot-reel">
+                <div class="reel-strip">
+                    <span>★</span>
+                    <span>7</span>
+                    <span>♦</span>
+                    <span>♛</span>
+                    <span>★</span>
+                </div>
+            </div>
+            <div class="slot-reel">
+                <div class="reel-strip">
+                    <span>♛</span>
+                    <span>♦</span>
+                    <span>7</span>
+                    <span>★</span>
+                    <span>♛</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="homepage-animation-controls">
+    <button id="animationToggle"
+            type="button"
+            aria-pressed="false">
+        Pause animations
+    </button>
+</div>
+
+        <!-- Top Winners Section -->
+        <section id="topWinners"
+                 class="top-winners"
+                 aria-labelledby="topWinnersHeading"
+                 hidden>
+
+            <canvas id="winnerFireworks"
+                    aria-hidden="true"></canvas>
+
+            <div class="winners-content">
+                <h2 id="topWinnersHeading">
+                    Yesterday's Top Winners
+                </h2>
+
+                <div id="winnerCards"
+                     class="winner-cards"></div>
+            </div>
+
         </section>
+
         <section id="games">
             <h2>Game directory</h2>
             <div class="tabs"><button id="player" aria-pressed="true">Player Links</button><button id="agent"

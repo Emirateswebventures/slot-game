@@ -311,6 +311,11 @@ app.get("/api/admin/settings", requireAdmin, async (req, res) => {
     }
 });
 
+const {
+    DEFAULT_HOMEPAGE,
+    validateHomepage
+} = require("./database/homepage");
+
 // Save admin settings
 
 app.put("/api/admin/settings", requireAdmin, async (req, res) => {
@@ -392,8 +397,24 @@ const updatedGames = incoming.games.map(game => {
             });
         }
 
+        let homepage;
+
+        try {
+            homepage = validateHomepage(
+                incoming.homepage === undefined
+                    ? (current.homepage || DEFAULT_HOMEPAGE)
+                    : incoming.homepage
+            );
+        } catch (error) {
+            return res.status(400).json({
+                success: false,
+                message: error.message
+            });
+        }
+
         const updatedSettings = {
             ...current,
+            homepage,
             games: updatedGames,
             social: {
                 facebook: social.facebook,
@@ -1298,6 +1319,18 @@ app.get("/api/settings", async (req, res) => {
                     player: game.player,
                     agent: game.agent
                 })),
+            homepage: (() => {
+                const homepage = validateHomepage(
+                    settings.homepage || DEFAULT_HOMEPAGE
+                );
+
+                return {
+                    ...homepage,
+                    winners: homepage.winnersEnabled
+                        ? homepage.winners.slice(0, homepage.winnerCount)
+                        : []
+                };
+            })(),
             social: settings.social,
             support: settings.support
         });

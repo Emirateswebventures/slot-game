@@ -90,5 +90,15 @@
     "enabled": true,
     "welcomeMessage": "Welcome to Slots Room! How may we assist you today?"
   },
-  "websiteName": "Slots Room"
+  "websiteName": "Slots Room",
+  "homepage": {
+    "fortuneWheelEnabled": true,
+    "slotMachineEnabled": true,
+    "winnersEnabled": false,
+    "winnerCount": 3,
+    "winnerHeading": "Yesterday's Top Winners",
+    "fireworksEnabled": true,
+    "fireworksDuration": 6,
+    "winners": []
+  }
 }

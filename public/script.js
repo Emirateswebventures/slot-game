@@ -458,6 +458,214 @@ scheduleChatPolling();
 /* Initialize website */
 
 render();
+
+
+// Golden winner celebration animation
+
+let winnerFireworksFrame = 0;
+
+function startWinnerFireworks(duration) {
+    const canvas = document.getElementById("winnerFireworks");
+    const section = document.getElementById("topWinners");
+
+    cancelAnimationFrame(winnerFireworksFrame);
+
+    if (!canvas || !section) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (
+        section.hidden ||
+        document.hidden ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    const rect = section.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    if (!width || !height) return;
+
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const colors = [
+        "#ffd700",
+        "#ffdf80",
+        "#fff4c2",
+        "#f5b942",
+        "#ffffff"
+    ];
+
+    const particles = [];
+    const durationMs = Math.min(10, Math.max(1, duration || 6)) * 1000;
+
+    let startTime = null;
+    let lastBurst = -1000;
+    let previousTime = null;
+
+    function burst() {
+        const x = width * (0.1 + Math.random() * 0.8);
+        const y = height * (0.15 + Math.random() * 0.6);
+
+        for (let i = 0; i < 36; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 0.8 + Math.random() * 2.8;
+
+            particles.push({
+                x,
+                y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                life: 1,
+                size: 1 + Math.random() * 1.8,
+                color: colors[
+                    Math.floor(Math.random() * colors.length)
+                ]
+            });
+        }
+    }
+
+    function animate(time) {
+        if (section.hidden || document.hidden) {
+            ctx.clearRect(0, 0, width, height);
+            return;
+        }
+
+        if (startTime === null) startTime = time;
+
+        const elapsed = time - startTime;
+        const delta = previousTime === null
+            ? 1
+            : Math.min((time - previousTime) / 16.67, 3);
+
+        previousTime = time;
+
+        ctx.clearRect(0, 0, width, height);
+
+        if (
+            elapsed < durationMs &&
+            elapsed - lastBurst >= 650
+        ) {
+            burst();
+            lastBurst = elapsed;
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const particle = particles[i];
+
+            particle.x += particle.vx * delta;
+            particle.y += particle.vy * delta;
+            particle.vy += 0.025 * delta;
+            particle.life -= 0.018 * delta;
+
+            if (particle.life <= 0) {
+                particles.splice(i, 1);
+                continue;
+            }
+
+            ctx.globalAlpha = particle.life;
+            ctx.fillStyle = particle.color;
+
+            ctx.beginPath();
+            ctx.arc(
+                particle.x,
+                particle.y,
+                particle.size,
+                0,
+                Math.PI * 2
+            );
+            ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+
+        if (elapsed < durationMs || particles.length > 0) {
+            winnerFireworksFrame =
+                requestAnimationFrame(animate);
+        } else {
+            ctx.clearRect(0, 0, width, height);
+        }
+    }
+
+    winnerFireworksFrame = requestAnimationFrame(animate);
+}
+
+// Render homepage winner cards
+
+function renderTopWinners(homepage) {
+    const section = document.getElementById("topWinners");
+    const heading = document.getElementById("topWinnersHeading");
+    const cards = document.getElementById("winnerCards");
+
+    if (!section || !heading || !cards) return;
+
+    section.hidden = true;
+    cards.replaceChildren();
+
+    if (!homepage || homepage.winnersEnabled !== true) return;
+
+    const count = homepage.winnerCount;
+
+    if (![3, 4].includes(count)) return;
+    if (!Array.isArray(homepage.winners)) return;
+
+    const winners = homepage.winners
+        .filter(winner =>
+            winner &&
+            typeof winner.name === "string" &&
+            winner.name.trim() &&
+            typeof winner.amount === "number" &&
+            Number.isFinite(winner.amount) &&
+            winner.amount > 0
+        )
+        .sort((a, b) => b.amount - a.amount)
+        .slice(0, count);
+
+    if (winners.length !== count) return;
+
+    heading.textContent =
+        "🏆 " + (homepage.winnerHeading || "Top Winners");
+
+    cards.dataset.count = String(count);
+
+    const currency = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD"
+    });
+
+    winners.forEach((winner, index) => {
+        const card = document.createElement("div");
+        card.className = "winner-card";
+
+        const name = document.createElement("span");
+        name.className = "winner-name";
+        name.textContent = (index + 1) + ". " + winner.name;
+
+        const amount = document.createElement("span");
+        amount.className = "winner-amount";
+        amount.textContent = currency.format(winner.amount);
+
+        card.append(name, amount);
+        cards.appendChild(card);
+    });
+
+    section.hidden = false;
+
+    if (
+        homepage.fireworksEnabled === true &&
+        !document.body.classList.contains("animations-paused")
+    ) {
+        startWinnerFireworks(homepage.fireworksDuration);
+    }
+}
+
 async function loadGamesFromBackend() {
     try {
         const response = await fetch('/api/settings', {
@@ -475,6 +683,26 @@ async function loadGamesFromBackend() {
         }
 
         games.splice(0, games.length, ...data.games);
+
+
+        const fortuneWheel =
+            document.getElementById("heroFortuneWheel");
+
+        if (fortuneWheel) {
+            fortuneWheel.hidden =
+                data.homepage?.fortuneWheelEnabled !== true;
+        }
+
+
+        const slotMachine =
+            document.getElementById("heroSlotMachine");
+
+        if (slotMachine) {
+            slotMachine.hidden =
+                data.homepage?.slotMachineEnabled !== true;
+        }
+
+        renderTopWinners(data.homepage);
 
         // Social media settings
         const social = data.social || {};
@@ -813,3 +1041,68 @@ document.addEventListener("visibilitychange", () => {
         loadChatMessages();
     }
 });
+
+// Homepage animation accessibility
+
+function initializeAnimationControls() {
+    const button = document.getElementById("animationToggle");
+
+    if (!button) return;
+
+    const motionPreference = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    let paused = motionPreference.matches;
+
+    function applyState() {
+        document.body.classList.toggle(
+            "animations-paused", paused
+        );
+
+        button.textContent = paused
+            ? "Resume animations"
+            : "Pause animations";
+
+        button.setAttribute("aria-pressed", String(paused));
+
+        if (paused) {
+            cancelAnimationFrame(winnerFireworksFrame);
+
+            const canvas =
+                document.getElementById("winnerFireworks");
+
+            if (canvas) {
+                const ctx = canvas.getContext("2d");
+
+                if (ctx) {
+                    ctx.clearRect(
+                        0, 0, canvas.width, canvas.height
+                    );
+                }
+            }
+        }
+    }
+
+    button.addEventListener("click", () => {
+        paused = !paused;
+        applyState();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        document.body.classList.toggle(
+            "page-inactive", document.hidden
+        );
+    });
+
+    applyState();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeAnimationControls
+    );
+} else {
+    initializeAnimationControls();
+}

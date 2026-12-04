@@ -49,10 +49,12 @@ async function initialize() {
         assert.deepEqual(saved.games, initialSettings.games);
         assert.deepEqual(saved.social, initialSettings.social);
         assert.deepEqual(saved.support, initialSettings.support);
+        assert.deepEqual(saved.homepage, initialSettings.homepage);
 
         console.log("Games imported:", saved.games.length);
         console.log("Social settings imported: PASS");
         console.log("Support settings imported: PASS");
+        console.log("Homepage settings imported: PASS");
         console.log("Database initialization: PASS");
 
     } catch (error) {

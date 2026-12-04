@@ -220,3 +220,63 @@ Version 1.1.0 has been tested in a local development environment.
 Production capacity, automatic service startup after reboot,
 future malware definition downloads and upgrades of populated
 production databases require deployment-specific verification.
+
+## Version 1.2.0
+
+### Homepage and UI improvements
+
+- Animated metallic gold fortune wheel.
+- Decorative animated slot machine with independent reels.
+- Simplified homepage branding.
+- Expanded desktop layout.
+- Responsive mobile banner.
+- Configurable three or four winner cards.
+- Automatic USD formatting and winner ranking.
+- Golden fireworks with configurable duration.
+- Animation pause and resume controls.
+- Reduced-motion accessibility support.
+- Background-tab animation optimization.
+
+### Homepage administration
+
+The Homepage Management section allows administrators to:
+
+- Enable or disable the fortune wheel.
+- Enable or disable the slot machine.
+- Enable or disable the winners section.
+- Customize the winner heading.
+- Select three or four winner cards.
+- Manage winner display names and amounts.
+- Enable or disable fireworks.
+- Set fireworks duration between 1 and 10 seconds.
+
+Only verified winnings and authorized display names
+should be published.
+
+### Database compatibility
+
+No additional database tables are required.
+
+Homepage configuration is stored in the existing
+settings table.
+
+Fresh installations include default homepage settings.
+The winners section is disabled by default.
+
+Existing database records remain compatible.
+Back up the database before upgrading.
+
+### Local verification
+
+- Desktop and mobile browser testing completed.
+- Homepage administration controls tested.
+- Existing website regression tests completed.
+- Fresh database initialization tested.
+- JavaScript syntax checks completed.
+- Dependency audit reported zero vulnerabilities.
+
+### Deployment limitations
+
+Production hosting, HTTPS configuration, production
+load testing and regulatory compliance remain subject
+to verification before public launch.

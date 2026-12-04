@@ -65,7 +65,7 @@ async function saveSettings(settings) {
             ]);
         }
 
-        for (const key of ["websiteName", "social", "support"]) {
+        for (const key of ["websiteName", "social", "support", "homepage"]) {
             if (settings[key] === undefined) continue;
 
             await client.query(`

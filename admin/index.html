@@ -98,6 +98,10 @@
         <!-- Dashboard Navigation -->
 
         <nav class="admin-nav">
+            <button type="button" data-section="homepageSection">
+                Homepage Management
+            </button>
+
 
             <button type="button" data-section="gameSection">
                 Game Management
@@ -124,6 +128,99 @@
         </nav>
 
         <form id="settingsForm">
+        <section id="homepageSection"
+                 class="settings-section"
+                 hidden>
+
+            <h2>Homepage Management</h2>
+
+            <h3>Banner Animations</h3>
+
+            <label>
+                <input type="checkbox" id="fortuneWheelEnabled">
+                Enable fortune wheel animation
+            </label>
+
+            <label>
+                <input type="checkbox" id="slotMachineEnabled">
+                Enable slot machine animation
+            </label>
+
+            <h3>Winners Management</h3>
+
+            <label>
+                <input type="checkbox" id="winnersEnabled">
+                Display winners section
+            </label>
+
+            <label for="winnerHeading">Section heading</label>
+            <input type="text" id="winnerHeading" maxlength="100">
+
+            <label for="winnerCount">Number of winners</label>
+            <select id="winnerCount">
+                <option value="3">3 winners</option>
+                <option value="4">4 winners</option>
+            </select>
+
+            <p>Only enter verified winnings and authorized display names.</p>
+
+            <div id="winnerFields">
+
+                <div class="homepage-winner" id="winnerRow1">
+                    <h3>Winner 1</h3>
+                    <label for="winnerName1">Display name</label>
+                    <input type="text" id="winnerName1" maxlength="60">
+
+                    <label for="winnerAmount1">Winning amount (USD)</label>
+                    <input type="number" id="winnerAmount1"
+                           min="0.01" max="1000000" step="0.01">
+                </div>
+
+                <div class="homepage-winner" id="winnerRow2">
+                    <h3>Winner 2</h3>
+                    <label for="winnerName2">Display name</label>
+                    <input type="text" id="winnerName2" maxlength="60">
+
+                    <label for="winnerAmount2">Winning amount (USD)</label>
+                    <input type="number" id="winnerAmount2"
+                           min="0.01" max="1000000" step="0.01">
+                </div>
+
+                <div class="homepage-winner" id="winnerRow3">
+                    <h3>Winner 3</h3>
+                    <label for="winnerName3">Display name</label>
+                    <input type="text" id="winnerName3" maxlength="60">
+
+                    <label for="winnerAmount3">Winning amount (USD)</label>
+                    <input type="number" id="winnerAmount3"
+                           min="0.01" max="1000000" step="0.01">
+                </div>
+
+                <div class="homepage-winner" id="winnerRow4">
+                    <h3>Winner 4</h3>
+                    <label for="winnerName4">Display name</label>
+                    <input type="text" id="winnerName4" maxlength="60">
+
+                    <label for="winnerAmount4">Winning amount (USD)</label>
+                    <input type="number" id="winnerAmount4"
+                           min="0.01" max="1000000" step="0.01">
+                </div>
+
+            </div>
+
+            <h3>Celebration Effects</h3>
+
+            <label>
+                <input type="checkbox" id="fireworksEnabled">
+                Enable golden fireworks
+            </label>
+
+            <label for="fireworksDuration">Duration (seconds)</label>
+            <input type="number" id="fireworksDuration"
+                   min="1" max="10" step="1" value="6">
+
+        </section>
+
 
             <!-- Game Management -->
 
